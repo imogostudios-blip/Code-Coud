@@ -2048,27 +2048,8 @@ async function viewLive(slug, my){
     return;
   }
   const id=repo.id;
-  setView(`<div id="liveWrap" style="position:fixed;inset:0;background:#fff;z-index:50;display:flex;flex-direction:column">
-    <div style="flex:none;height:48px;background:#f8f9fa;border-bottom:1px solid #dadce0;display:flex;align-items:center;gap:8px;padding:0 12px;direction:ltr">
-      <input id="liveUrl" readonly value="${esc(location.href)}" style="flex:1;height:32px;border:1px solid #dadce0;border-radius:8px;padding:0 12px;font:13px/1 ui-monospace,monospace;background:#fff;color:#202124;outline:none" dir="ltr">
-      <button id="liveCopy" class="btn sm" style="height:32px">${t('نسخ','Copy')}</button>
-    </div>
-    <iframe id="liveFrame" style="flex:1;width:100%;border:0" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads allow-pointer-lock" title="live app"></iframe>
-  </div>`);
+  setView(`<div id="liveWrap" style="position:fixed;inset:0;background:#fff;z-index:50"><iframe id="liveFrame" style="width:100%;height:100%;border:0" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads allow-pointer-lock" title="live app"></iframe></div>`);
   APP.classList.add('live-mode');
-  const copyBtn=$('#liveCopy');
-  if(copyBtn){
-    copyBtn.onclick=async()=>{
-      try{
-        await navigator.clipboard.writeText(location.href);
-        toast(t('تم نسخ الرابط','Link copied'));
-        copyBtn.textContent=t('تم النسخ','Copied');
-        setTimeout(()=>{if(copyBtn)copyBtn.textContent=t('نسخ','Copy')},1500);
-      }catch(e){
-        toast(t('تعذر النسخ','Copy failed'));
-      }
-    };
-  }
   const metas=await listFiles(id);
   const paths=metas.map(m=>m.path);
   const htmlPath=paths.find(x=>/(^|\/)index\.html?$/i.test(x))||paths.find(x=>/\.html?$/i.test(x));
